@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>login</title>
+    <style>
+        .error {color :red}
+        .success {color:blue}
+    </style>
+</head>
+<body>
+    <h1>123456</h1>
+    <div style="padding:20px">
+        {% with messages= get_flashed_messages(with_categories=True) %}
+            {% if messages %}
+                <ul class=flashes>
+                    {% for category ,message in messages %}
+                        <li class="{{category}}">{{message}}</li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
+        {% endwith %}
+        <form action="" method="post">
+            <div>
+                <label for="username">username</label>
+                <input type="text" id="username" name="username" value="">
+            </div>
+            <div>
+                <label for="password">password</label>
+                <input type="password" id="password" name="password" value="">
+            </div>
+            <button type="submit" class="btn btn-primary">submit</button>
+        </form>
+    </div>
+
+
+</body>
+</html>
